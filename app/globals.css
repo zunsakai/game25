@@ -27,7 +27,145 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ===== Game Board ===== */
+/* =============================================
+   HOME PAGE
+   ============================================= */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  gap: 0.75rem;
+}
+
+.home-title {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #4d96ff, #a855f7, #ff6fff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+}
+
+.home-subtitle {
+  font-size: 1.1rem;
+  color: #8888aa;
+  margin-bottom: 1.5rem;
+}
+
+.game-cards {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 280px;
+  padding: 2rem 1.5rem;
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--cell-border);
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--foreground);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  border-color: #4d96ff;
+  box-shadow: 0 12px 40px rgba(77, 150, 255, 0.2), 0 0 0 1px rgba(77, 150, 255, 0.1);
+}
+
+.game-card__icon {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.game-card__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.game-card__desc {
+  font-size: 0.85rem;
+  color: #8888aa;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.game-card__cta {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4d96ff;
+  margin-top: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.game-card:hover .game-card__cta {
+  color: #6bb3ff;
+}
+
+/* =============================================
+   SHARED: Back Link
+   ============================================= */
+.back-link {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6688bb;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  margin-bottom: 0.5rem;
+}
+
+.back-link:hover {
+  color: #88aadd;
+}
+
+/* =============================================
+   SHARED: Reset Button
+   ============================================= */
+.reset-btn {
+  padding: 12px 36px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: var(--button-bg);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.reset-btn:hover {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+.reset-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+/* =============================================
+   5×5 NUMBER BOARD
+   ============================================= */
 .game-container {
   display: flex;
   flex-direction: column;
@@ -35,7 +173,7 @@ body {
   justify-content: center;
   min-height: 100vh;
   gap: 2rem;
-  padding: 1rem;
+  padding: 1.5rem;
 }
 
 .board {
@@ -55,7 +193,6 @@ body {
   border-color: #22c55e;
 }
 
-/* ===== Cell ===== */
 .cell {
   width: 72px;
   height: 72px;
@@ -94,7 +231,6 @@ body {
   transform: scale(0.96);
 }
 
-/* Selected (blue) */
 .cell--selected {
   background: var(--selected-bg);
   border-color: #3b82f6;
@@ -103,7 +239,6 @@ body {
   animation: selectPop 0.3s ease;
 }
 
-/* Completed line (green) */
 .cell--completed {
   background: var(--completed-bg);
   border-color: #22c55e;
@@ -112,33 +247,9 @@ body {
   animation: completePulse 0.5s ease;
 }
 
-/* ===== Reset Button ===== */
-.reset-btn {
-  padding: 12px 36px;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: #fff;
-  background: var(--button-bg);
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-}
-
-.reset-btn:hover {
-  background: var(--button-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
-}
-
-.reset-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
-}
-
-/* ===== Win Overlay ===== */
+/* =============================================
+   WIN OVERLAY
+   ============================================= */
 .win-overlay {
   position: fixed;
   top: 0;
@@ -214,7 +325,7 @@ body {
   transform: translateY(0) scale(0.98);
 }
 
-/* ===== Confetti ===== */
+/* Confetti */
 .confetti-container {
   position: fixed;
   top: 0;
@@ -233,15 +344,198 @@ body {
   animation: confettiFall linear forwards;
 }
 
-.confetti--square {
-  border-radius: 2px;
+.confetti--square { border-radius: 2px; }
+.confetti--circle { border-radius: 50%; }
+
+/* =============================================
+   NUMBER SCATTER GAME
+   ============================================= */
+.scatter-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1rem 1.5rem;
 }
 
-.confetti--circle {
+.scatter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.scatter-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.scatter-counter {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #a0a0c0;
+  background: rgba(26, 26, 46, 0.8);
+  padding: 8px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--cell-border);
+  letter-spacing: 0.05em;
+}
+
+.scatter-field {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(135deg, #0d0d18, #12122a);
+  border-radius: 16px;
+  border: 1px solid var(--cell-border);
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.scatter-num {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 0.8rem;
+  font-weight: 700;
   border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  background: var(--cell-bg);
+  border: 1px solid var(--cell-border);
+  color: #8888aa;
+  transition: all 0.2s ease;
+  z-index: 1;
 }
 
-/* ===== Animations ===== */
+.scatter-num:hover:not(.scatter-num--selected) {
+  background: var(--cell-hover);
+  color: var(--foreground);
+  border-color: #4a4a7a;
+  transform: scale(1.2);
+  z-index: 10;
+}
+
+.scatter-num:active:not(.scatter-num--selected) {
+  transform: scale(0.95);
+}
+
+.scatter-num--selected {
+  background: var(--selected-bg);
+  border-color: #3b82f6;
+  color: #fff;
+  box-shadow: 0 0 12px var(--selected-glow);
+  z-index: 5;
+  animation: selectPop 0.3s ease;
+}
+
+.scatter-num--selected:hover {
+  background: #1d4ed8;
+  transform: scale(1.15);
+  z-index: 10;
+}
+
+/* ===== Scatter Setup Screen ===== */
+.scatter-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 1rem;
+  animation: winContentIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scatter-setup__icon {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.4));
+}
+
+.scatter-setup__title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #4d96ff, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scatter-setup__desc {
+  font-size: 1rem;
+  color: #8888aa;
+  margin-bottom: 0.5rem;
+}
+
+.scatter-setup__input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.scatter-setup__input {
+  width: 140px;
+  padding: 12px 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: var(--cell-bg);
+  border: 2px solid var(--cell-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  -moz-appearance: textfield;
+}
+
+.scatter-setup__input::-webkit-inner-spin-button,
+.scatter-setup__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.scatter-setup__input:focus {
+  border-color: #4d96ff;
+  box-shadow: 0 0 16px rgba(77, 150, 255, 0.25);
+}
+
+.scatter-setup__hint {
+  font-size: 0.75rem;
+  color: #555577;
+  letter-spacing: 0.05em;
+}
+
+.scatter-setup__start {
+  margin-top: 0.5rem;
+  padding: 14px 52px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #4d96ff, #a855f7);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(77, 150, 255, 0.3);
+  letter-spacing: 0.03em;
+}
+
+.scatter-setup__start:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 28px rgba(77, 150, 255, 0.5);
+}
+
+.scatter-setup__start:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
 @keyframes selectPop {
   0% { transform: scale(0.9); opacity: 0.7; }
   50% { transform: scale(1.08); }
@@ -305,8 +599,20 @@ body {
   }
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 480px) {
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 640px) {
+  .game-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .game-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
   .cell {
     width: 56px;
     height: 56px;
@@ -319,5 +625,15 @@ body {
 
   .win-trophy {
     font-size: 3.5rem;
+  }
+
+  .home-title {
+    font-size: 2.2rem;
+  }
+
+  .scatter-num {
+    width: 32px;
+    height: 32px;
+    font-size: 0.7rem;
   }
 }
