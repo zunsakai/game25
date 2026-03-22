@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Game 25 – 5×5 Number Board",
-  description: "Select numbers on a 5×5 board and complete lines!",
+  title: "Game Hub – Number Games",
+  description: "Play fun number games: 5×5 Number Board & Number Scatter!",
 };
 
 export default function RootLayout({
